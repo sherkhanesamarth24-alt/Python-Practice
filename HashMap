@@ -1,1 +1,17 @@
+def frequency_count(arr):
+    freq = {}
 
+    for num in arr:
+        if num in freq:
+            freq[num] += 1
+        else:
+            freq[num] = 1
+
+    return freq
+
+
+numbers = [1, 2, 3, 2, 1, 4, 2, 5]
+
+result = frequency_count(numbers)
+
+print("Element Frequency:", result)
