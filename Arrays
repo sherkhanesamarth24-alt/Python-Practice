@@ -1,1 +1,14 @@
+def second_largest(arr):
+    unique = list(set(arr))
 
+    if len(unique) < 2:
+        return -1
+
+    unique.sort(reverse=True)
+
+    return unique[1]
+
+
+numbers = [10, 25, 45, 30, 45, 20]
+
+print("Second Largest:", second_largest(numbers))
