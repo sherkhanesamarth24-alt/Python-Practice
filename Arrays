@@ -1,14 +1,31 @@
-def second_largest(arr):
-    unique = list(set(arr))
 
-    if len(unique) < 2:
+def second_largest(arr):
+
+    if len(arr) < 2:
         return -1
 
-    unique.sort(reverse=True)
+    largest = float("-inf")
+    second = float("-inf")
 
-    return unique[1]
+    for num in arr:
+
+        if num > largest:
+            second = largest
+            largest = num
+
+        elif largest > num > second:
+            second = num
+
+    if second == float("-inf"):
+        return -1
+
+    return second
 
 
 numbers = [10, 25, 45, 30, 45, 20]
 
-print("Second Largest:", second_largest(numbers))
+result = second_largest(numbers)
+
+print("Original Array:", numbers)
+print("Largest Number:", max(numbers))
+print("Second Largest:", result)
